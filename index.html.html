@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мото Барахолка</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Russo+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange: #FF6B00;
+  --orange-light: #FF8C33;
+  --dark: #0D0D0D;
+  --dark2: #161616;
+  --dark3: #1E1E1E;
+  --dark4: #272727;
+  --gray: #888;
+  --gray2: #555;
+  --text: #F0F0F0;
+  --text2: #AAAAAA;
+}
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body {
+  background: #111;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+}
+.phone-wrap {
+  display: flex;
+  gap: 24px;
+  padding: 32px 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 1400px;
+}
+.phone {
+  width: 375px;
+  min-height: 812px;
+  background: var(--dark);
+  border-radius: 40px;
+  overflow: hidden;
+  position: relative;
+  border: 1.5px solid #2a2a2a;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 40px 80px rgba(0,0,0,.8), 0 0 0 1px rgba(255,107,0,.08);
+}
+/* STATUS BAR */
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  flex-shrink: 0;
+}
+.status-icons { display:flex; gap:5px; align-items:center; }
+/* SCREEN */
+.screen { display:none; flex-direction:column; flex:1; overflow:hidden; }
+.screen.active { display:flex; }
+
+/* ===== SPLASH ===== */
+#splash {
+  background: var(--dark);
+  position: relative;
+  justify-content: flex-end;
+  padding-bottom: 48px;
+}
+.splash-bg {
+  position: absolute; inset:0;
+  background: radial-gradient(ellipse at 60% 30%, rgba(255,107,0,.18) 0%, transparent 65%);
+}
+.splash-texture {
+  position: absolute; inset:0;
+  background-image: repeating-linear-gradient(45deg, rgba(255,107,0,.03) 0px, rgba(255,107,0,.03) 1px, transparent 1px, transparent 12px);
+}
+.splash-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -58%);
+  text-align: center;
+}
+.logo-icon {
+  width: 90px;
+  height: 70px;
+  margin: 0 auto 16px;
+}
+.logo-text-moto {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 56px;
+  line-height: 1;
+  color: #fff;
+  letter-spacing: 3px;
+}
+.logo-text-sub {
+  font-family: 'Russo One', sans-serif;
+  font-size: 22px;
+  color: var(--orange);
+  letter-spacing: 6px;
+  margin-top: -4px;
+}
+.splash-tagline {
+  font-size: 12px;
+  color: var(--text2);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-top: 20px;
+}
+.splash-tagline span { color: var(--orange); }
+.splash-btns {
+  padding: 0 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  z-index:2;
+}
+.btn-primary {
+  background: var(--orange);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 17px 24px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background .15s, transform .1s;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: .3px;
+}
+.btn-primary:active { transform: scale(.97); background: var(--orange-light); }
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1.5px solid #333;
+  border-radius: 12px;
+  padding: 17px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: border-color .15s, transform .1s;
+  font-family: 'Inter', sans-serif;
+}
+.btn-secondary:active { transform: scale(.97); border-color: var(--orange); }
+.dots { display:flex; justify-content:center; gap:6px; margin-bottom:24px; position:relative; z-index:2; }
+.dot { width:6px; height:6px; border-radius:3px; background: #333; transition: all .3s; }
+.dot.active { background: var(--orange); width:18px; }
+
+/* ===== HOME ===== */
+#home { background: var(--dark); overflow-y: auto; }
+.home-scroll { flex:1; overflow-y: auto; scrollbar-width:none; }
+.home-scroll::-webkit-scrollbar { display:none; }
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 18px 10px;
+  flex-shrink:0;
+}
+.topbar-logo { font-family:'Bebas Neue',sans-serif; font-size:22px; line-height:1; }
+.topbar-logo span { color:var(--orange); }
+.topbar-icons { display:flex; gap:16px; align-items:center; }
+.icon-btn {
+  background:none; border:none; color:var(--text2); cursor:pointer; padding:4px;
+  position: relative;
+}
+.icon-btn svg { display:block; }
+.notif-dot {
+  position:absolute; top:2px; right:2px;
+  width:7px; height:7px; background:var(--orange); border-radius:50%;
+  border:1.5px solid var(--dark);
+}
+.banner {
+  margin: 0 14px 16px;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #1a1a1a 0%, #222 100%);
+  overflow: hidden;
+  position: relative;
+  height: 160px;
+}
+.banner-img {
+  position:absolute; right:-10px; bottom:0; width:65%; height:100%;
+  object-fit: contain;
+  display:flex; align-items:center; justify-content:center;
+}
+.banner-moto-placeholder {
+  position:absolute; right:0; bottom:0; width:62%; height:100%;
+  background: linear-gradient(135deg, #2a1a0a 0%, #1a1200 100%);
+  clip-path: polygon(20% 0%, 100% 0%, 100% 100%, 0% 100%);
+  display:flex; align-items:center; justify-content:center;
+  font-size:60px;
+}
+.banner-text { position:absolute; left:18px; top:22px; }
+.banner-text h2 {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:30px; line-height:1; color:#fff; letter-spacing:1px;
+}
+.banner-text h2 span { color:var(--orange); }
+.banner-text p { font-size:11px; color:var(--text2); margin:4px 0 12px; }
+.banner-btn {
+  background:var(--orange); color:#fff; border:none; border-radius:8px;
+  padding:8px 14px; font-size:12px; font-weight:700; cursor:pointer;
+  font-family:'Inter',sans-serif;
+}
+.banner-dots { position:absolute; bottom:10px; left:18px; display:flex; gap:5px; }
+.banner-dot { width:5px; height:5px; border-radius:50%; background:#444; }
+.banner-dot.active { background:var(--orange); width:14px; border-radius:3px; }
+.cats {
+  display:flex; gap:0; overflow-x:auto; padding:0 14px 4px; scrollbar-width:none;
+  margin-bottom:4px;
+}
+.cats::-webkit-scrollbar { display:none; }
+.cat {
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  min-width:68px; padding:10px 8px; cursor:pointer; border-radius:12px;
+  transition: background .15s;
+}
+.cat:hover, .cat.active { background: rgba(255,107,0,.1); }
+.cat-icon {
+  width:44px; height:44px; border-radius:12px;
+  background: var(--dark3);
+  display:flex; align-items:center; justify-content:center;
+  font-size:20px; border: 1px solid #2a2a2a;
+  transition: border-color .15s;
+}
+.cat.active .cat-icon { border-color:var(--orange); background:rgba(255,107,0,.1); }
+.cat-label { font-size:10px; color:var(--text2); font-weight:500; white-space:nowrap; }
+.cat.active .cat-label { color:var(--orange); }
+.section-header {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:14px 16px 10px;
+}
+.section-title { font-size:15px; font-weight:700; }
+.see-all { font-size:12px; color:var(--orange); font-weight:600; cursor:pointer; }
+.listings { display:flex; gap:10px; padding:0 14px 4px; overflow-x:auto; scrollbar-width:none; }
+.listings::-webkit-scrollbar { display:none; }
+.card {
+  min-width:160px; background:var(--dark3); border-radius:14px;
+  overflow:hidden; flex-shrink:0; cursor:pointer; border:1px solid #252525;
+  transition: transform .15s, border-color .15s;
+}
+.card:active { transform:scale(.97); border-color:var(--orange); }
+.card-photo {
+  width:100%; height:100px; background:var(--dark4);
+  display:flex; align-items:center; justify-content:center; font-size:36px;
+  position:relative; overflow:hidden;
+}
+.card-photo-bg {
+  position:absolute; inset:0;
+  background: linear-gradient(135deg, #1f1500 0%, #2a1a00 100%);
+}
+.card-photo span { position:relative; z-index:1; }
+.card-body { padding:10px; }
+.card-name { font-size:12px; font-weight:600; margin-bottom:2px; }
+.card-meta { font-size:10px; color:var(--text2); margin-bottom:6px; }
+.card-footer { display:flex; justify-content:space-between; align-items:center; }
+.card-price { font-size:13px; font-weight:700; color:var(--orange); }
+.card-fav {
+  width:24px; height:24px; background:var(--dark4); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  border:none; color:var(--gray);
+}
+.forum-list { padding: 0 14px 8px; }
+.forum-item {
+  background:var(--dark3); border-radius:12px; padding:12px 14px;
+  margin-bottom:8px; cursor:pointer; border:1px solid #252525;
+  display:flex; align-items:center; justify-content:space-between;
+  transition: border-color .15s;
+}
+.forum-item:active { border-color:var(--orange); }
+.forum-q { font-size:13px; font-weight:500; margin-bottom:4px; }
+.forum-meta { font-size:11px; color:var(--text2); }
+
+/* ===== LISTING DETAIL ===== */
+#detail { background:var(--dark); overflow-y:auto; }
+.detail-photo {
+  width:100%; height:260px; background:var(--dark3);
+  position:relative; overflow:hidden; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+}
+.detail-photo-bg {
+  position:absolute; inset:0;
+  background: linear-gradient(135deg, #1f1500 0%, #2d1e00 60%, #1a1200 100%);
+}
+.detail-photo-moto { font-size:100px; position:relative; z-index:1; }
+.detail-photo-count {
+  position:absolute; bottom:12px; right:14px;
+  background:rgba(0,0,0,.6); border-radius:6px;
+  padding:3px 8px; font-size:11px; color:#fff;
+}
+.detail-topbar {
+  position:absolute; top:0; left:0; right:0;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:12px 16px; z-index:2;
+}
+.back-btn {
+  width:34px; height:34px; background:rgba(0,0,0,.5); border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  border:none; color:#fff; cursor:pointer; font-size:18px;
+}
+.detail-actions { display:flex; gap:8px; }
+.detail-body { flex:1; overflow-y:auto; scrollbar-width:none; padding:16px; }
+.detail-body::-webkit-scrollbar { display:none; }
+.detail-title { font-size:20px; font-weight:700; margin-bottom:4px; }
+.detail-price { font-size:26px; font-weight:700; color:var(--orange); margin-bottom:12px; }
+.detail-tags { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+.tag {
+  background:var(--dark3); border:1px solid #333; border-radius:8px;
+  padding:6px 12px; font-size:12px; font-weight:500; color:var(--text2);
+}
+.specs-title { font-size:15px; font-weight:700; margin-bottom:10px; }
+.specs-table { width:100%; border-collapse:collapse; }
+.specs-table tr { border-bottom:1px solid #1e1e1e; }
+.specs-table td { padding:9px 0; font-size:13px; }
+.specs-table td:first-child { color:var(--text2); }
+.specs-table td:last-child { text-align:right; font-weight:500; }
+.detail-cta {
+  padding:14px 16px; flex-shrink:0;
+  border-top:1px solid #1e1e1e; background:var(--dark);
+  display:flex; gap:10px;
+}
+.cta-main {
+  flex:1; background:var(--orange); color:#fff; border:none;
+  border-radius:12px; padding:16px; font-size:15px; font-weight:700;
+  cursor:pointer; font-family:'Inter',sans-serif;
+  transition: background .15s, transform .1s;
+}
+.cta-main:active { transform:scale(.98); background:var(--orange-light); }
+.cta-chat {
+  width:52px; background:var(--dark3); border:1px solid #333; border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; font-size:20px;
+}
+
+/* ===== FORUM DETAIL ===== */
+#forum { background:var(--dark); display:flex; flex-direction:column; }
+.forum-topbar {
+  display:flex; align-items:center; gap:12px;
+  padding:12px 16px 10px; flex-shrink:0;
+}
+.forum-badge {
+  background:rgba(255,107,0,.15); color:var(--orange);
+  font-size:10px; font-weight:700; padding:3px 8px; border-radius:5px;
+  letter-spacing:.5px; text-transform:uppercase;
+}
+.forum-q-title { font-size:17px; font-weight:700; line-height:1.3; padding:0 16px 12px; }
+.forum-author {
+  display:flex; align-items:center; gap:10px; padding:0 16px 14px;
+  border-bottom:1px solid #1e1e1e;
+}
+.avatar {
+  width:36px; height:36px; border-radius:50%;
+  background:linear-gradient(135deg, var(--orange) 0%, #cc4400 100%);
+  display:flex; align-items:center; justify-content:center;
+  font-size:13px; font-weight:700; color:#fff; flex-shrink:0;
+}
+.avatar.sm { width:30px; height:30px; font-size:11px; }
+.avatar.blue { background:linear-gradient(135deg,#3b82f6,#1d4ed8); }
+.avatar.green { background:linear-gradient(135deg,#22c55e,#15803d); }
+.author-name { font-size:13px; font-weight:600; }
+.author-meta { font-size:11px; color:var(--text2); margin-top:1px; }
+.author-stats { margin-left:auto; display:flex; gap:12px; }
+.stat { text-align:center; }
+.stat-val { font-size:12px; font-weight:600; }
+.stat-label { font-size:10px; color:var(--text2); }
+.forum-post-text { padding:14px 16px; font-size:13px; color:var(--text2); line-height:1.6; }
+.replies-header {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:10px 16px; border-top:1px solid #1e1e1e;
+}
+.replies-title { font-size:13px; font-weight:700; }
+.sort-btn { font-size:11px; color:var(--text2); display:flex; align-items:center; gap:4px; cursor:pointer; }
+.replies-list { flex:1; overflow-y:auto; scrollbar-width:none; padding:0 16px; }
+.replies-list::-webkit-scrollbar { display:none; }
+.reply {
+  display:flex; gap:10px; padding:12px 0; border-bottom:1px solid #1a1a1a;
+}
+.reply-body { flex:1; }
+.reply-name { font-size:12px; font-weight:600; margin-bottom:2px; }
+.reply-meta { font-size:10px; color:var(--text2); margin-bottom:6px; }
+.reply-text { font-size:12px; color:var(--text2); line-height:1.5; }
+.reply-actions { display:flex; align-items:center; gap:12px; margin-top:8px; }
+.reply-like {
+  display:flex; align-items:center; gap:4px;
+  font-size:11px; color:var(--text2); cursor:pointer; background:none; border:none;
+  font-family:'Inter',sans-serif;
+}
+.reply-btn { font-size:11px; color:var(--orange); cursor:pointer; background:none; border:none; font-family:'Inter',sans-serif; font-weight:600; }
+.forum-input-row {
+  display:flex; gap:8px; padding:12px 16px;
+  border-top:1px solid #1e1e1e; flex-shrink:0; background:var(--dark);
+}
+.forum-input {
+  flex:1; background:var(--dark3); border:1px solid #2a2a2a; border-radius:10px;
+  padding:10px 14px; font-size:13px; color:var(--text); outline:none;
+  font-family:'Inter',sans-serif;
+}
+.forum-send {
+  width:40px; height:40px; background:var(--orange); border:none; border-radius:10px;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+}
+
+/* ===== BOTTOM NAV ===== */
+.bottom-nav {
+  display:flex; align-items:center; justify-content:space-around;
+  padding:10px 8px 20px; background:var(--dark2);
+  border-top:1px solid #1e1e1e; flex-shrink:0; position:relative;
+}
+.nav-item {
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  cursor:pointer; min-width:52px; background:none; border:none; color:var(--gray);
+  font-family:'Inter',sans-serif; transition:color .15s;
+}
+.nav-item.active { color:var(--orange); }
+.nav-item span { font-size:9px; font-weight:500; }
+.nav-fab {
+  width:50px; height:50px; background:var(--orange); border:none; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; margin-top:-20px;
+  box-shadow: 0 4px 16px rgba(255,107,0,.4);
+  transition: transform .15s;
+}
+.nav-fab:active { transform:scale(.93); }
+</style>
+</head>
+<body>
+<div class="phone-wrap">
+
+<!-- PHONE 1: SPLASH -->
+<div class="phone">
+  <div class="status-bar">
+    <span>9:41</span>
+    <div class="status-icons">
+      <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="3" width="3" height="8" rx="1" opacity=".4"/><rect x="4" y="2" width="3" height="9" rx="1" opacity=".6"/><rect x="8" y="0" width="3" height="11" rx="1" opacity=".8"/><rect x="12" y="0" width="3" height="11" rx="1"/></svg>
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 2.5C9.5 2.5 11.3 3.3 12.6 4.6L14 3.2C12.3 1.5 10 .5 7.5.5S2.7 1.5 1 3.2L2.4 4.6C3.7 3.3 5.5 2.5 7.5 2.5z" opacity=".5"/><path d="M7.5 5.5c1.1 0 2.1.4 2.8 1.1L11.7 5C10.6 4 9.1 3.5 7.5 3.5S4.4 4 3.3 5L4.7 6.6C5.4 5.9 6.4 5.5 7.5 5.5z"/><circle cx="7.5" cy="9.5" r="1.5"/></svg>
+      <svg width="25" height="11" viewBox="0 0 25 11" fill="currentColor"><rect x=".5" y=".5" width="21" height="10" rx="2" stroke="currentColor" stroke-opacity=".35" fill="none"/><rect x="22" y="3.5" width="2.5" height="4" rx="1" opacity=".4"/><rect x="1.5" y="1.5" width="17" height="8" rx="1.5"/></svg>
+    </div>
+  </div>
+  <div class="screen active" id="splash" style="flex:1; position:relative;">
+    <div class="splash-bg"></div>
+    <div class="splash-texture"></div>
+    <div class="splash-logo">
+      <svg class="logo-icon" viewBox="0 0 90 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M45 5 L10 55 L25 55 L45 25 L65 55 L80 55 Z" fill="#FF6B00"/>
+        <path d="M30 55 L45 35 L60 55 Z" fill="#cc4400" opacity=".7"/>
+        <circle cx="22" cy="57" r="8" fill="none" stroke="#FF6B00" stroke-width="3"/>
+        <circle cx="68" cy="57" r="8" fill="none" stroke="#FF6B00" stroke-width="3"/>
+        <circle cx="22" cy="57" r="3" fill="#FF6B00"/>
+        <circle cx="68" cy="57" r="3" fill="#FF6B00"/>
+      </svg>
+      <div class="logo-text-moto">МОТО</div>
+      <div class="logo-text-sub">БАРАХОЛКА</div>
+      <div class="splash-tagline">ОБЪЯВЛЕНИЯ <span>•</span> ФОРУМЫ <span>•</span> ЛЮДИ</div>
+    </div>
+    <div style="position:absolute; bottom:120px; left:0; right:0; text-align:center; z-index:2;">
+      <div style="font-size:22px; font-weight:800; color:#fff; letter-spacing:.5px;">ВСЁ ДЛЯ МОТОЦИКЛИСТОВ.</div>
+      <div style="font-size:15px; font-weight:700; color:var(--orange); margin-top:4px;">ОТ ТЕХНИКИ ДО ОБЩЕНИЯ</div>
+    </div>
+    <div class="dots" style="margin-bottom:16px;">
+      <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+    <div class="splash-btns">
+      <button class="btn-primary" onclick="showScreen('home')">
+        Добро пожаловать
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+      <button class="btn-secondary">
+        Войти
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- PHONE 2: HOME -->
+<div class="phone">
+  <div class="status-bar">
+    <span>9:41</span>
+    <div class="status-icons">
+      <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="3" width="3" height="8" rx="1" opacity=".4"/><rect x="4" y="2" width="3" height="9" rx="1" opacity=".6"/><rect x="8" y="0" width="3" height="11" rx="1" opacity=".8"/><rect x="12" y="0" width="3" height="11" rx="1"/></svg>
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 2.5C9.5 2.5 11.3 3.3 12.6 4.6L14 3.2C12.3 1.5 10 .5 7.5.5S2.7 1.5 1 3.2L2.4 4.6C3.7 3.3 5.5 2.5 7.5 2.5z" opacity=".5"/><path d="M7.5 5.5c1.1 0 2.1.4 2.8 1.1L11.7 5C10.6 4 9.1 3.5 7.5 3.5S4.4 4 3.3 5L4.7 6.6C5.4 5.9 6.4 5.5 7.5 5.5z"/><circle cx="7.5" cy="9.5" r="1.5"/></svg>
+      <svg width="25" height="11" viewBox="0 0 25 11" fill="currentColor"><rect x=".5" y=".5" width="21" height="10" rx="2" stroke="currentColor" stroke-opacity=".35" fill="none"/><rect x="22" y="3.5" width="2.5" height="4" rx="1" opacity=".4"/><rect x="1.5" y="1.5" width="17" height="8" rx="1.5"/></svg>
+    </div>
+  </div>
+  <div class="screen active" id="home" style="flex:1; overflow:hidden; display:flex; flex-direction:column;">
+    <div class="topbar">
+      <div class="topbar-logo">МОТО<br><span>БАРАХОЛКА</span></div>
+      <div class="topbar-icons">
+        <button class="icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+        <button class="icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
+        <button class="icon-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <div class="notif-dot"></div>
+        </button>
+      </div>
+    </div>
+    <div class="home-scroll">
+      <div class="banner">
+        <div class="banner-moto-placeholder">🏍️</div>
+        <div class="banner-text">
+          <h2>НАЙДИ СВОЙ<br><span>МОТОЦИКЛ</span></h2>
+          <p>Тысячи объявлений<br>со всей России</p>
+          <button class="banner-btn" onclick="showScreen('detail')">Смотреть объявления</button>
+        </div>
+        <div class="banner-dots">
+          <div class="banner-dot active"></div>
+          <div class="banner-dot"></div>
+          <div class="banner-dot"></div>
+        </div>
+      </div>
+      <div class="cats">
+        <div class="cat active"><div class="cat-icon">🏍️</div><span class="cat-label">Мотоциклы</span></div>
+        <div class="cat"><div class="cat-icon">⚙️</div><span class="cat-label">Запчасти</span></div>
+        <div class="cat"><div class="cat-icon">🥋</div><span class="cat-label">Экипировка</span></div>
+        <div class="cat"><div class="cat-icon">🎒</div><span class="cat-label">Аксессуары</span></div>
+        <div class="cat"><div class="cat-icon">📦</div><span class="cat-label">Разное</span></div>
+      </div>
+      <div class="section-header">
+        <span class="section-title">Новые объявления</span>
+        <span class="see-all">Смотреть все</span>
+      </div>
+      <div class="listings">
+        <div class="card" onclick="showScreen('detail')">
+          <div class="card-photo"><div class="card-photo-bg"></div><span>🏍️</span></div>
+          <div class="card-body">
+            <div class="card-name">KTM 890 Duke R</div>
+            <div class="card-meta">2022 · 9 800 км</div>
+            <div class="card-footer">
+              <span class="card-price">890 000 ₽</span>
+              <button class="card-fav">♡</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-photo"><div class="card-photo-bg"></div><span>🏍️</span></div>
+          <div class="card-body">
+            <div class="card-name">Yamaha MT-07</div>
+            <div class="card-meta">2021 · 14 200 км</div>
+            <div class="card-footer">
+              <span class="card-price">620 000 ₽</span>
+              <button class="card-fav">♡</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-photo"><div class="card-photo-bg"></div><span>🏍️</span></div>
+          <div class="card-body">
+            <div class="card-name">BMW R 1250 GS</div>
+            <div class="card-meta">2020 · 21 000 км</div>
+            <div class="card-footer">
+              <span class="card-price">1 450 000 ₽</span>
+              <button class="card-fav">♡</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-header">
+        <span class="section-title">Обсуждения на форуме</span>
+        <span class="see-all">Смотреть все</span>
+      </div>
+      <div class="forum-list">
+        <div class="forum-item" onclick="showScreen('forum')">
+          <div>
+            <div class="forum-q">Какой мотоцикл выбрать новичку?</div>
+            <div class="forum-meta">123 ответа · Сегодня, 10:32</div>
+          </div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text2); flex-shrink:0; margin-left:8px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div class="forum-item" onclick="showScreen('forum')">
+          <div>
+            <div class="forum-q">Туристический эндуро до 1.5 млн?</div>
+            <div class="forum-meta">45 ответов · 15 мая, 09:15</div>
+          </div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text2); flex-shrink:0; margin-left:8px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+      </div>
+      <div style="height:20px;"></div>
+    </div>
+    <div class="bottom-nav">
+      <button class="nav-item active"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Главная</span></button>
+      <button class="nav-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span>Объявления</span></button>
+      <button class="nav-fab">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <button class="nav-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Форумы</span></button>
+      <button class="nav-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Профиль</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- PHONE 3: DETAIL -->
+<div class="phone">
+  <div class="status-bar">
+    <span>9:41</span>
+    <div class="status-icons">
+      <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="3" width="3" height="8" rx="1" opacity=".4"/><rect x="4" y="2" width="3" height="9" rx="1" opacity=".6"/><rect x="8" y="0" width="3" height="11" rx="1" opacity=".8"/><rect x="12" y="0" width="3" height="11" rx="1"/></svg>
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 2.5C9.5 2.5 11.3 3.3 12.6 4.6L14 3.2C12.3 1.5 10 .5 7.5.5S2.7 1.5 1 3.2L2.4 4.6C3.7 3.3 5.5 2.5 7.5 2.5z" opacity=".5"/><path d="M7.5 5.5c1.1 0 2.1.4 2.8 1.1L11.7 5C10.6 4 9.1 3.5 7.5 3.5S4.4 4 3.3 5L4.7 6.6C5.4 5.9 6.4 5.5 7.5 5.5z"/><circle cx="7.5" cy="9.5" r="1.5"/></svg>
+      <svg width="25" height="11" viewBox="0 0 25 11" fill="currentColor"><rect x=".5" y=".5" width="21" height="10" rx="2" stroke="currentColor" stroke-opacity=".35" fill="none"/><rect x="22" y="3.5" width="2.5" height="4" rx="1" opacity=".4"/><rect x="1.5" y="1.5" width="17" height="8" rx="1.5"/></svg>
+    </div>
+  </div>
+  <div class="screen active" id="detail" style="flex:1; display:flex; flex-direction:column; overflow:hidden;">
+    <div class="detail-photo">
+      <div class="detail-photo-bg"></div>
+      <div class="detail-photo-moto">🏍️</div>
+      <div class="detail-topbar">
+        <button class="back-btn" onclick="showScreen('home')">‹</button>
+        <div class="detail-actions">
+          <button class="back-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+          <button class="back-btn" style="margin-left:6px;">♡</button>
+        </div>
+      </div>
+      <div class="detail-photo-count">1 / 12</div>
+    </div>
+    <div class="detail-body">
+      <div class="detail-title">KTM 890 Duke R</div>
+      <div class="detail-price">890 000 ₽</div>
+      <div class="detail-tags">
+        <div class="tag">2022 год</div>
+        <div class="tag">9 800 км</div>
+        <div class="tag">Бензин</div>
+        <div class="tag">Ручная КПП</div>
+      </div>
+      <div class="specs-title">Характеристики</div>
+      <table class="specs-table">
+        <tr><td>Категория</td><td>Мотоциклы</td></tr>
+        <tr><td>Тип</td><td>Naked</td></tr>
+        <tr><td>Год выпуска</td><td>2022</td></tr>
+        <tr><td>Пробег</td><td>9 800 км</td></tr>
+        <tr><td>Двигатель</td><td>889 см³ / 121 л.с.</td></tr>
+        <tr><td>Привод</td><td>Цепь</td></tr>
+        <tr><td>Состояние</td><td>Отличное</td></tr>
+        <tr><td>Регион</td><td>Москва</td></tr>
+      </table>
+      <div style="height:8px;"></div>
+    </div>
+    <div class="detail-cta">
+      <button class="cta-main">Связаться с продавцом</button>
+      <button class="cta-chat">💬</button>
+    </div>
+  </div>
+</div>
+
+<!-- PHONE 4: FORUM -->
+<div class="phone">
+  <div class="status-bar">
+    <span>9:41</span>
+    <div class="status-icons">
+      <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="3" width="3" height="8" rx="1" opacity=".4"/><rect x="4" y="2" width="3" height="9" rx="1" opacity=".6"/><rect x="8" y="0" width="3" height="11" rx="1"/><rect x="12" y="0" width="3" height="11" rx="1"/></svg>
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 2.5C9.5 2.5 11.3 3.3 12.6 4.6L14 3.2C12.3 1.5 10 .5 7.5.5S2.7 1.5 1 3.2L2.4 4.6C3.7 3.3 5.5 2.5 7.5 2.5z" opacity=".5"/><path d="M7.5 5.5c1.1 0 2.1.4 2.8 1.1L11.7 5C10.6 4 9.1 3.5 7.5 3.5S4.4 4 3.3 5L4.7 6.6C5.4 5.9 6.4 5.5 7.5 5.5z"/><circle cx="7.5" cy="9.5" r="1.5"/></svg>
+      <svg width="25" height="11" viewBox="0 0 25 11" fill="currentColor"><rect x=".5" y=".5" width="21" height="10" rx="2" stroke="currentColor" stroke-opacity=".35" fill="none"/><rect x="22" y="3.5" width="2.5" height="4" rx="1" opacity=".4"/><rect x="1.5" y="1.5" width="17" height="8" rx="1.5"/></svg>
+    </div>
+  </div>
+  <div class="screen active" id="forum" style="flex:1; display:flex; flex-direction:column; overflow:hidden;">
+    <div class="forum-topbar">
+      <button class="back-btn" style="background:var(--dark3);" onclick="showScreen('home')">‹</button>
+      <div style="flex:1;"></div>
+      <button class="icon-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+      <button class="icon-btn" style="margin-left:8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+    </div>
+    <div style="padding:0 16px 8px;"><span class="forum-badge">Техника</span></div>
+    <div class="forum-q-title">Какой туристический эндуро выбрать для путешествий?</div>
+    <div class="forum-author">
+      <div class="avatar">AM</div>
+      <div>
+        <div class="author-name">AdventureMan</div>
+        <div class="author-meta">15 мая 2024, 09:15</div>
+      </div>
+      <div class="author-stats">
+        <div class="stat"><div class="stat-val">2 345</div><div class="stat-label">просмотров</div></div>
+        <div class="stat"><div class="stat-val">45</div><div class="stat-label">ответов</div></div>
+      </div>
+    </div>
+    <div class="forum-post-text">Планирую дальние поездки по России и ближнему зарубежью. Смотрю в сторону туристических эндуро. Бюджет до 1.5 млн ₽. Что посоветуете: BMW F 850 GS, KTM 890 Adventure или может есть другие варианты?</div>
+    <div class="replies-header">
+      <span class="replies-title">Ответы (45)</span>
+      <span class="sort-btn">Сначала новые <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+    </div>
+    <div class="replies-list">
+      <div class="reply">
+        <div class="avatar sm blue">ML</div>
+        <div class="reply-body">
+          <div class="reply-name">MotoLife</div>
+          <div class="reply-meta">15 мая, 09:32</div>
+          <div class="reply-text">Если нужен комфорт на дальняк — BMW F 850 GS отличный выбор. Надёжный, удобный, кофры становятся без проблем.</div>
+          <div class="reply-actions">
+            <button class="reply-btn">Ответить</button>
+            <button class="reply-like">👍 12</button>
+          </div>
+        </div>
+      </div>
+      <div class="reply">
+        <div class="avatar sm green">EB</div>
+        <div class="reply-body">
+          <div class="reply-name">EnduroBRO</div>
+          <div class="reply-meta">15 мая, 09:45</div>
+          <div class="reply-text">Я бы посмотрел на KTM 890 Adventure. Он легче, динамичнее и подвеска лучше для бездорожья.</div>
+          <div class="reply-actions">
+            <button class="reply-btn">Ответить</button>
+            <button class="reply-like">👍 8</button>
+          </div>
+        </div>
+      </div>
+      <div class="reply">
+        <div class="avatar sm" style="background:linear-gradient(135deg,#a855f7,#7c3aed);">RR</div>
+        <div class="reply-body">
+          <div class="reply-name">RiderRus</div>
+          <div class="reply-meta">15 мая, 10:03</div>
+          <div class="reply-text">Honda Africa Twin тоже стоит рассмотреть. DCT коробка — просто сказка на дальняках, не устаёшь вообще.</div>
+          <div class="reply-actions">
+            <button class="reply-btn">Ответить</button>
+            <button class="reply-like">👍 5</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="forum-input-row">
+      <input class="forum-input" type="text" placeholder="Написать ответ...">
+      <button class="forum-send">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+function showScreen(id) {}
+document.querySelectorAll('.cat').forEach(c => {
+  c.addEventListener('click', function() {
+    document.querySelectorAll('.cat').forEach(x => x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
